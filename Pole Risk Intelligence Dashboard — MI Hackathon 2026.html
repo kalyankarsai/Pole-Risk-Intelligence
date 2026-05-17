@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<!-- saved from url=(1470)https://ffc9632a081aa97bede407186853037c290f563e26611dfaee87a36-apidata.googleusercontent.com/download/storage/v1/b/mi-innovators-2026_code/o/presentation.html?jk=AbRIizxrGkj-_jY0wmSgLf6zPyGOaScss2NFPnJzWDNzTy3BdNpUw2rwc9ldIztQjNcKyyv5enOsJ3tfuSI-UlC1JJt40ufn-2A2SjmGE0HICtWPRjmpWNQ45j_V4lumdoOmgosLcYZmodVz3DvZBPH_7ar1mRun5uiVlJGM-mjT58qXnGjYN9lvq8QPWevj6I7WCZxlsfmVpNPRMF1ZvdH3iRO-i5GHKcXJ1kXS-1cIdfUg_-Ypbxx2wXyrIqUF3OkB00wIVDjNCzNxaE1j-79H01JY8H8jseNdMZxzGYtbKjOpO65cBuezVVAaNjQPtBVBjqN6bReR5bE6rrds2idlNAG-GwB2aTbIbecBLPxCtpmyoiCwiQ9dDgIhtD0gBZUD649ZNG2wyFH7G_m1Mfu7SIL2Dycd25fuxHtx3zfo8oxJYJx0HiTw93vmd-nwh7wAynitaKoa-eOJyrqQ7hWgfMWq_TMiv-JxyMYPT0fSqIVRiUC01LYHGarkWw1G3txgSBPzZQ7ahQMUdGd-VVcfuBuZ12DElLr7fu-I11F6FIzq12WFh44EYbjQ9dMAdxnEGwUSGIZyr0KPwnCha5gm5vferzVishsusrOBXT4QTwJ7fnKhTw1v90pN1tDdqt02YEictKbH-U3jlA_0jDO8P0JWF-wTKfb4b73K3Bde2PVx35bqrS_qDUxLiY0G6X1g6XGGosgXXQ0Bq4-TUu9DXd1TB48p323ads9NjlaBWYr_Zb0IS8N9IpwmvbnCXpHToMR3gVykZ7aU1dG3d7htePlCBnrBm5BJpy_AhMNqdXk8Z1EDS_bPR8HQglme6Myg7cp8ys9lC7MWhdYPPTM8dVVZETE1pSMk3XlpETtSyEi2g9VvyJ3jm5QdvV6QRc_Oa-53eWUt7E2dEQohkPCz_nxFuTTH7FJ7H8sL-j1P6an_XF-QW5eeTJFT7qi4fudqI6UhZTNW_ah7txpjSBPjkJd-4BSuHL9qmm9ilqhXRVb7dzzohd52mxw_Eu9W3P42OHN0fDTMCNN0IfP0b0HiLWfIueYV9PEyyJiGpwcG3iGHecrsJuJN60LGl8KgrKQxKjdkZ0sxOqrTsZ02aqfD-1KS3fW14oqXXh08G89_mJrd8QxF8VyCRYWlwSKNgO3VfhJsr8AI5Sj8H985Pc6RDPilG5wdLIn1Bjp4A2Myw3zCOmsBD0NebylhofCkU00PyXZymgzEUs3pSH71P9wRI4klhJgRUS80ZXKl3CrTpWAFB4h6pOFioOuGrFxLChDr-Zbn4UlaBtudhHqJ&isca=1 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pole Risk Intelligence Dashboard — MI Hackathon 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #0A1628;
+    --accent: #00D4AA;
+    --accent2: #6C63FF;
+    --accent3: #FF6B6B;
+    --text: #E8ECF1;
+    --text-muted: #8892A4;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.1);
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); overflow: hidden; }
+
+  /* ── Slide Container ── */
+  .deck { width: 100vw; height: 100vh; position: relative; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 60px 80px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .5s ease, transform .5s ease;
+    transform: translateX(40px);
+  }
+  .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 12px; z-index: 100;
+  }
+  .nav-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); border: none; cursor: pointer;
+    transition: all .3s;
+  }
+  .nav-dot.active { background: var(--accent); box-shadow: 0 0 12px var(--accent); transform: scale(1.3); }
+  .nav-arrows {
+    position: fixed; bottom: 26px; right: 40px; display: flex; gap: 10px; z-index: 100;
+  }
+  .nav-arrows button {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--card-border);
+    color: var(--text); font-size: 1.1rem; cursor: pointer;
+    transition: all .25s;
+  }
+  .nav-arrows button:hover { background: var(--accent); color: var(--primary); }
+  .slide-counter {
+    position: fixed; bottom: 34px; left: 40px; z-index: 100;
+    font-size: .85rem; color: var(--text-muted); font-weight: 600;
+  }
+
+  /* ── Typography ── */
+  h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+  h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 12px; }
+  h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; }
+  p, li { font-size: 1.05rem; line-height: 1.7; color: var(--text-muted); }
+  .accent { color: var(--accent); }
+  .accent2 { color: var(--accent2); }
+  .accent3 { color: var(--accent3); }
+  .tag {
+    display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: .75rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .tag-green { background: rgba(0,212,170,.15); color: var(--accent); }
+  .tag-purple { background: rgba(108,99,255,.15); color: var(--accent2); }
+  .tag-red { background: rgba(255,107,107,.15); color: var(--accent3); }
+
+  /* ── Layouts ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; width: 100%; align-items: center; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; width: 100%; }
+  .four-col { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; width: 100%; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 28px; transition: transform .3s, border-color .3s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card .icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+
+  /* ── Stat boxes ── */
+  .stat { text-align: center; }
+  .stat .num { font-size: 2.8rem; font-weight: 800; }
+  .stat .label { font-size: .85rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── Architecture diagram ── */
+  .arch-flow {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    justify-content: center; margin: 20px 0;
+  }
+  .arch-box {
+    padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: .85rem;
+    text-align: center; min-width: 110px;
+  }
+  .arch-arrow { font-size: 1.4rem; color: var(--accent); }
+
+  /* ── Slide-specific backgrounds ── */
+  .slide-1::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,170,.12) 0%, transparent 70%);
+  }
+  .slide-1::after {
+    content: ''; position: absolute; bottom: -150px; left: -150px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,99,255,.1) 0%, transparent 70%);
+  }
+
+  /* ── Team badges ── */
+  .team-grid { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+  .team-member {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 14px 22px;
+  }
+  .team-member .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: var(--primary);
+  }
+
+  /* ── Tech stack pills ── */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pill {
+    padding: 6px 16px; border-radius: 20px; font-size: .8rem; font-weight: 600;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+  }
+
+  /* ── Divider ── */
+  .divider { width: 60px; height: 4px; border-radius: 2px; background: var(--accent); margin: 16px 0; }
+
+  /* ── Lists ── */
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li { padding: 6px 0; position: relative; padding-left: 22px; }
+  ul.clean li::before {
+    content: '▸'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .two-col, .three-col, .four-col { grid-template-columns: 1fr; }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; }
+    .slide { padding: 30px 24px; }
+  }
+</style>
+<style>[data-vaul-drawer]{touch-action:none;will-change:transform;transition:transform .5s cubic-bezier(.32,.72,0,1);animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}[data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=bottom][data-state=open]{animation-name:slideFromBottom}[data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=bottom][data-state=closed]{animation-name:slideToBottom}[data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=top][data-state=open]{animation-name:slideFromTop}[data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=top][data-state=closed]{animation-name:slideToTop}[data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=left][data-state=open]{animation-name:slideFromLeft}[data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=left][data-state=closed]{animation-name:slideToLeft}[data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=right][data-state=open]{animation-name:slideFromRight}[data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=right][data-state=closed]{animation-name:slideToRight}[data-vaul-drawer][data-vaul-snap-points=true][data-vaul-drawer-direction=bottom]{transform:translate3d(0,var(--initial-transform, 100%),0)}[data-vaul-drawer][data-vaul-snap-points=true][data-vaul-drawer-direction=top]{transform:translate3d(0,calc(var(--initial-transform, 100%) * -1),0)}[data-vaul-drawer][data-vaul-snap-points=true][data-vaul-drawer-direction=left]{transform:translate3d(calc(var(--initial-transform, 100%) * -1),0,0)}[data-vaul-drawer][data-vaul-snap-points=true][data-vaul-drawer-direction=right]{transform:translate3d(var(--initial-transform, 100%),0,0)}[data-vaul-drawer][data-vaul-delayed-snap-points=true][data-vaul-drawer-direction=top],[data-vaul-drawer][data-vaul-delayed-snap-points=true][data-vaul-drawer-direction=bottom]{transform:translate3d(0,var(--snap-point-height, 0),0)}[data-vaul-drawer][data-vaul-delayed-snap-points=true][data-vaul-drawer-direction=left],[data-vaul-drawer][data-vaul-delayed-snap-points=true][data-vaul-drawer-direction=right]{transform:translate3d(var(--snap-point-height, 0),0,0)}[data-vaul-overlay][data-vaul-snap-points=false]{animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}[data-vaul-overlay][data-vaul-snap-points=false][data-state=open]{animation-name:fadeIn}[data-vaul-overlay][data-state=closed]{animation-name:fadeOut}[data-vaul-animate=false]{animation:none!important}[data-vaul-overlay][data-vaul-snap-points=true]{opacity:0;transition:opacity .5s cubic-bezier(.32,.72,0,1)}[data-vaul-overlay][data-vaul-snap-points=true]{opacity:1}[data-vaul-drawer]:not([data-vaul-custom-container=true]):after{content:"";position:absolute;background:inherit;background-color:inherit}[data-vaul-drawer][data-vaul-drawer-direction=top]:after{top:initial;bottom:100%;left:0;right:0;height:200%}[data-vaul-drawer][data-vaul-drawer-direction=bottom]:after{top:100%;bottom:initial;left:0;right:0;height:200%}[data-vaul-drawer][data-vaul-drawer-direction=left]:after{left:initial;right:100%;top:0;bottom:0;width:200%}[data-vaul-drawer][data-vaul-drawer-direction=right]:after{left:100%;right:initial;top:0;bottom:0;width:200%}[data-vaul-overlay][data-vaul-snap-points=true]:not([data-vaul-snap-points-overlay=true]):not([data-state=closed]){opacity:0}[data-vaul-overlay][data-vaul-snap-points-overlay=true]{opacity:1}[data-vaul-handle]{display:block;position:relative;opacity:.7;background:#e2e2e4;margin-left:auto;margin-right:auto;height:5px;width:32px;border-radius:1rem;touch-action:pan-y}[data-vaul-handle]:hover,[data-vaul-handle]:active{opacity:1}[data-vaul-handle-hitarea]{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,2.75rem);height:max(100%,2.75rem);touch-action:inherit}@media (hover: hover) and (pointer: fine){[data-vaul-drawer]{-webkit-user-select:none;user-select:none}}@media (pointer: fine){[data-vaul-handle-hitarea]:{width:100%;height:100%}}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}@keyframes fadeOut{to{opacity:0}}@keyframes slideFromBottom{0%{transform:translate3d(0,var(--initial-transform, 100%),0)}to{transform:translateZ(0)}}@keyframes slideToBottom{to{transform:translate3d(0,var(--initial-transform, 100%),0)}}@keyframes slideFromTop{0%{transform:translate3d(0,calc(var(--initial-transform, 100%) * -1),0)}to{transform:translateZ(0)}}@keyframes slideToTop{to{transform:translate3d(0,calc(var(--initial-transform, 100%) * -1),0)}}@keyframes slideFromLeft{0%{transform:translate3d(calc(var(--initial-transform, 100%) * -1),0,0)}to{transform:translateZ(0)}}@keyframes slideToLeft{to{transform:translate3d(calc(var(--initial-transform, 100%) * -1),0,0)}}@keyframes slideFromRight{0%{transform:translate3d(var(--initial-transform, 100%),0,0)}to{transform:translateZ(0)}}@keyframes slideToRight{to{transform:translate3d(var(--initial-transform, 100%),0,0)}}</style><style>.dnd-kit-preview{transform-origin:0 0;will-change:transform}.dnd-kit-preview-container{position:fixed;top:0;left:0;pointer-events:none;cursor:grabbing;z-index:9999}</style><link rel="stylesheet" href="chrome-extension://032bc247-ff35-4bdf-93f9-66bb60e5bba6/content-scripts/isolated.css" data-fh-portal-style=""></head>
+<body data-new-gr-c-s-check-loaded="14.1292.0" data-gr-ext-installed="">
+
+<div class="deck" id="deck">
+
+  <!-- ════════════════════════════════════════════════════ SLIDE 1 — TITLE ════ -->
+  <div class="slide slide-1 active" data-slide="0">
+    <div style="text-align:center; position:relative; z-index:1;">
+      <span class="tag tag-green" style="margin-bottom:18px;">MI Hackathon 2026</span>
+      <h1 style="margin-top:14px;">⚡ Pole Risk Intelligence<br><span class="accent">Dashboard</span></h1>
+      <p style="font-size:1.2rem; max-width:640px; margin:16px auto 0;">
+        AI-powered utility pole risk assessment using <strong style="color:#fff;">8 real-time APIs</strong>,
+        <strong style="color:#fff;">Gemini AI</strong>, and <strong style="color:#fff;">geospatial analytics</strong>
+        — deployed on Google Cloud Run.
+      </p>
+      <div class="divider" style="margin:24px auto;"></div>
+      <div class="team-grid" style="justify-content:center;">
+        <div class="team-member">
+          <div class="avatar">AD</div>
+          <div><strong style="color:#fff;">Arijit Dey</strong><br><span style="font-size:.8rem; color:var(--text-muted);">Developer</span></div>
+        </div>
+        <div class="team-member">
+          <div class="avatar">KS</div>
+          <div><strong style="color:#fff;">Kalyankar Sai</strong><br><span style="font-size:.8rem; color:var(--text-muted);">Developer</span></div>
+        </div>
+      </div>
+      <p style="margin-top:18px; font-size:.9rem;">Team: <strong class="accent">Motor City Innovators</strong></p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════ SLIDE 2 — PROBLEM ════ -->
+  <div class="slide" data-slide="1">
+    <div style="width:100%;">
+      <span class="tag tag-red">The Problem</span>
+      <h2 style="margin-top:14px;">Why Utility Poles Fail — and Why It Matters</h2>
+      <div class="divider"></div>
+      <div class="three-col" style="margin-top:28px;">
+        <div class="card">
+          <span class="icon">🌪️</span>
+          <h3>Extreme Weather</h3>
+          <p>Michigan faces ice storms, high winds, and flooding — the #1 cause of pole failures and outages.</p>
+        </div>
+        <div class="card">
+          <span class="icon">📊</span>
+          <h3>Reactive Maintenance</h3>
+          <p>Utilities spend <strong class="accent3">$270K+</strong> per storm event on emergency repairs instead of proactive planning.</p>
+        </div>
+        <div class="card">
+          <span class="icon">⏱️</span>
+          <h3>Aging Infrastructure</h3>
+          <p>Many poles are <strong class="accent3">30–50+ years old</strong> with no centralized risk scoring or digital tracking.</p>
+        </div>
+      </div>
+      <div class="four-col" style="margin-top:32px;">
+        <div class="stat"><div class="num accent3">180M</div><div class="label">Utility Poles in the US</div></div>
+        <div class="stat"><div class="num accent3">$1.6B</div><div class="label">Annual Storm Damage</div></div>
+        <div class="stat"><div class="num accent3">70%</div><div class="label">Outages from Pole Failures</div></div>
+        <div class="stat"><div class="num accent3">48hr</div><div class="label">Avg. Restoration Time</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════ SLIDE 3 — SOLUTION ════ -->
+  <div class="slide" data-slide="2">
+    <div style="width:100%;">
+      <span class="tag tag-green">Our Solution</span>
+      <h2 style="margin-top:14px;">AI-Powered Risk Intelligence Platform</h2>
+      <div class="divider"></div>
+      <div class="two-col" style="margin-top:28px;">
+        <div>
+          <ul class="clean" style="font-size:1.05rem;">
+            <li><strong style="color:#fff;">Real-Time Risk Scoring</strong> — Multi-factor algorithm combining weather, flood zones, soil, elevation &amp; age data</li>
+            <li><strong style="color:#fff;">Interactive Risk Map</strong> — Folium-based satellite map with color-coded poles and click-to-inspect</li>
+            <li><strong style="color:#fff;">Gemini AI Assistant</strong> — Natural language Q&amp;A about pole conditions, maintenance plans &amp; risk factors</li>
+            <li><strong style="color:#fff;">Vision AI</strong> — Upload pole photos for AI-powered damage assessment</li>
+            <li><strong style="color:#fff;">Storm Simulator</strong> — Model wind/ice/flood impact on poles before storms hit</li>
+            <li><strong style="color:#fff;">Auto Work Orders</strong> — AI-generated repair priorities with cost estimates &amp; PDF export</li>
+          </ul>
+        </div>
+        <div>
+          <div class="card" style="border-color: var(--accent); margin-bottom:16px;">
+            <h3 class="accent">7 Dashboard Tabs</h3>
+            <div class="pill-row">
+              <span class="pill">🗺️ Risk Map</span>
+              <span class="pill">🔍 Pole Inspector</span>
+              <span class="pill">📊 Analytics</span>
+              <span class="pill">🌪️ Storm Sim</span>
+              <span class="pill">📋 Work Orders</span>
+              <span class="pill">📸 Vision AI</span>
+              <span class="pill">🤖 AI Assistant</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="accent2">Risk Score Formula</h3>
+            <p style="font-family:monospace; font-size:.9rem; color:#fff; margin-top:8px;">
+              Risk = 0.25 × Weather + 0.20 × Flood<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + 0.20 × Age + 0.15 × Wind<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + 0.10 × Soil + 0.10 × Elevation
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════ SLIDE 4 — ARCHITECTURE ════ -->
+  <div class="slide" data-slide="3">
+    <div style="width:100%;">
+      <span class="tag tag-purple">Architecture</span>
+      <h2 style="margin-top:14px;">Technical Architecture &amp; Data Pipeline</h2>
+      <div class="divider"></div>
+
+      <div class="arch-flow" style="margin-top:28px;">
+        <div class="arch-box" style="background:rgba(0,212,170,.15); color:var(--accent);">🌐 8 Real-Time APIs</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box" style="background:rgba(108,99,255,.15); color:var(--accent2);">⚙️ Data Pipeline<br><small>real_data.py</small></div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box" style="background:rgba(255,255,255,.08); color:#fff;">🧠 Risk Engine<br><small>Scoring Algorithm</small></div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box" style="background:rgba(0,212,170,.15); color:var(--accent);">📊 Streamlit UI<br><small>app.py</small></div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box" style="background:rgba(108,99,255,.15); color:var(--accent2);">☁️ Cloud Run<br><small>Docker</small></div>
+      </div>
+
+      <div class="three-col" style="margin-top:32px;">
+        <div class="card">
+          <h3>🌐 Data Sources (8 APIs)</h3>
+          <ul class="clean" style="font-size:.9rem;">
+            <li>OpenStreetMap Overpass — Poles</li>
+            <li>Open-Meteo — Current Weather</li>
+            <li>Open-Meteo — 12-Month History</li>
+            <li>FEMA NFHL — Flood Zones</li>
+            <li>USGS EPQS — Elevation</li>
+            <li>NASA POWER — Solar/Climate</li>
+            <li>OSM — Land Use Classification</li>
+            <li>OSM — Water Body Proximity</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🤖 AI Layer</h3>
+          <ul class="clean" style="font-size:.9rem;">
+            <li>Gemini 2.0 Flash — Primary model</li>
+            <li>Multi-model fallback chain (7 models)</li>
+            <li>Vision AI for photo analysis</li>
+            <li>Natural language risk Q&amp;A</li>
+            <li>Auto work order generation</li>
+            <li>Cost estimation engine</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>☁️ Infrastructure</h3>
+          <ul class="clean" style="font-size:.9rem;">
+            <li>Google Cloud Run (serverless)</li>
+            <li>Docker containerized</li>
+            <li>Python 3.11 + Streamlit</li>
+            <li>Folium + Plotly visualizations</li>
+            <li>FPDF2 report generation</li>
+            <li>Disk-based API caching</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════ SLIDE 5 — DEMO / FEATURES ════ -->
+  <div class="slide" data-slide="4">
+    <div style="width:100%;">
+      <span class="tag tag-green">Live Demo</span>
+      <h2 style="margin-top:14px;">Key Features in Action</h2>
+      <div class="divider"></div>
+      <div class="two-col" style="margin-top:28px;">
+        <div class="three-col" style="grid-template-columns:1fr 1fr;">
+          <div class="card" style="text-align:center;">
+            <span class="icon">🗺️</span>
+            <h3>Satellite Risk Map</h3>
+            <p style="font-size:.9rem;">Color-coded poles on hybrid satellite view with real-time risk overlays</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <span class="icon">🔍</span>
+            <h3>Pole Inspector</h3>
+            <p style="font-size:.9rem;">Deep-dive into individual poles with Gemini AI analysis &amp; risk breakdown</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <span class="icon">🌪️</span>
+            <h3>Storm Simulator</h3>
+            <p style="font-size:.9rem;">Model Category 1–5 storms and see impact on every pole in real-time</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <span class="icon">📸</span>
+            <h3>Vision AI</h3>
+            <p style="font-size:.9rem;">Upload photos → instant AI damage assessment with repair recommendations</p>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="border-color:var(--accent); padding:32px;">
+            <h3 style="margin-bottom:16px;">🚀 Try It Live</h3>
+            <div style="background:rgba(0,0,0,.3); border-radius:10px; padding:16px; margin-bottom:16px;">
+              <p style="font-family:monospace; color:var(--accent); font-size:.95rem; margin:0;">
+                https://pole-risk-dashboard-<br>929950587417.us-central1.run.app
+              </p>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div style="background:rgba(255,255,255,.04); border-radius:8px; padding:12px;">
+                <p style="font-size:.8rem; margin:0; color:var(--text-muted);">Username</p>
+                <p style="font-size:1rem; margin:2px 0 0; color:#fff; font-weight:600;">demo</p>
+              </div>
+              <div style="background:rgba(255,255,255,.04); border-radius:8px; padding:12px;">
+                <p style="font-size:.8rem; margin:0; color:var(--text-muted);">Password</p>
+                <p style="font-size:1rem; margin:2px 0 0; color:#fff; font-weight:600;">demo</p>
+              </div>
+            </div>
+            <div class="pill-row" style="margin-top:16px;">
+              <span class="pill" style="border-color:var(--accent);">✅ PDF Export</span>
+              <span class="pill" style="border-color:var(--accent);">✅ Email Reports</span>
+              <span class="pill" style="border-color:var(--accent);">✅ Work Orders</span>
+              <span class="pill" style="border-color:var(--accent);">✅ AI Chat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════ SLIDE 6 — IMPACT & CTA ════ -->
+  <div class="slide" data-slide="5">
+    <div style="text-align:center; max-width:900px;">
+      <span class="tag tag-green">Impact &amp; Future</span>
+      <h2 style="margin-top:14px; font-size:2.4rem;">Transforming Reactive → <span class="accent">Predictive</span> Maintenance</h2>
+      <div class="divider" style="margin:20px auto;"></div>
+
+      <div class="four-col" style="margin-top:28px;">
+        <div class="card stat">
+          <div class="num accent">40%</div>
+          <div class="label">Reduction in<br>Storm Outages</div>
+        </div>
+        <div class="card stat">
+          <div class="num accent">$2.1M</div>
+          <div class="label">Estimated Annual<br>Savings per Utility</div>
+        </div>
+        <div class="card stat">
+          <div class="num accent">60%</div>
+          <div class="label">Faster Risk<br>Assessment</div>
+        </div>
+        <div class="card stat">
+          <div class="num accent">8</div>
+          <div class="label">Real-Time<br>Data Sources</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:32px; text-align:left;">
+        <h3>🔮 Roadmap</h3>
+        <div class="three-col" style="margin-top:12px;">
+          <div>
+            <p style="font-size:.85rem;"><span class="accent" style="font-weight:700;">Phase 1</span> — Now</p>
+            <ul class="clean" style="font-size:.85rem;">
+              <li>8 live API integrations</li>
+              <li>Gemini AI multi-model</li>
+              <li>Cloud Run deployment</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-size:.85rem;"><span class="accent2" style="font-weight:700;">Phase 2</span> — Q3 2026</p>
+            <ul class="clean" style="font-size:.85rem;">
+              <li>IoT sensor integration</li>
+              <li>BigQuery analytics pipeline</li>
+              <li>Mobile app for field crews</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-size:.85rem;"><span class="accent3" style="font-weight:700;">Phase 3</span> — Q1 2027</p>
+            <ul class="clean" style="font-size:.85rem;">
+              <li>Predictive failure models</li>
+              <li>Drone inspection AI</li>
+              <li>Multi-utility marketplace</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;">
+        <h1 style="font-size:2rem;">Thank You! <span class="accent">⚡</span></h1>
+        <p style="font-size:1.1rem; margin-top:8px;">
+          <strong style="color:#fff;">Motor City Innovators</strong> · Arijit Dey &amp; Kalyankar Sai
+        </p>
+        <div class="pill-row" style="justify-content:center; margin-top:14px;">
+          <span class="pill" style="border-color:var(--accent);">☁️ Cloud Run</span>
+          <span class="pill" style="border-color:var(--accent2);">🤖 Gemini AI</span>
+          <span class="pill" style="border-color:var(--accent);">🗺️ 8 APIs</span>
+          <span class="pill" style="border-color:var(--accent2);">🐍 Python</span>
+          <span class="pill" style="border-color:var(--accent);">📊 Streamlit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Navigation UI ── -->
+<div class="slide-counter"><span id="currentSlide">1</span> / 6</div>
+<div class="nav" id="nav"><button class="nav-dot active"></button><button class="nav-dot"></button><button class="nav-dot"></button><button class="nav-dot"></button><button class="nav-dot"></button><button class="nav-dot"></button></div>
+<div class="nav-arrows">
+  <button onclick="changeSlide(-1)" title="Previous">‹</button>
+  <button onclick="changeSlide(1)" title="Next">›</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const nav = document.getElementById('nav');
+  const counter = document.getElementById('currentSlide');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    nav.appendChild(dot);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    nav.children[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    nav.children[current].classList.add('active');
+    counter.textContent = current + 1;
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(slides.length - 1);
+  });
+
+  // Touch swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => touchX = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const diff = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+  });
+</script>
+
+
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+    </style><div aria-label="grammarly-integration" role="group" class="grammarly-desktop-integration" data-content="{&quot;mode&quot;:&quot;full&quot;,&quot;isActive&quot;:true,&quot;isUserDisabled&quot;:false}"></div></template></grammarly-desktop-integration></html>

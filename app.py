@@ -4,7 +4,7 @@ import numpy as np
 import plotly.graph_objects as go
 import folium
 from folium.plugins import HeatMap
-from streamlit_folium import st_folium
+import streamlit.components.v1 as components
 from google.cloud import bigquery
 import urllib.parse
 from fpdf import FPDF
@@ -267,6 +267,7 @@ VALID_USERS = {
     "dte": "energy2026",
     "demo": "demo",
     "judge": "hackathon",
+    "user": "password",
 }
 
 if "authenticated" not in st.session_state:
@@ -317,8 +318,9 @@ if not st.session_state["authenticated"]:
     </div>
     """, unsafe_allow_html=True)
 
-    st.text_input("Username", key="login_user", placeholder="Enter username")
-    st.text_input("Password", key="login_pass", type="password", placeholder="Enter password", on_change=do_login)
+    st.text_input("Username", key="login_user", placeholder="Enter username", value="demo")
+    st.text_input("Password", key="login_pass", type="password", placeholder="Enter password", value="demo", on_change=do_login)
+    st.markdown('<p style="color:#475569;text-align:center;font-size:0.7rem;margin:-8px 0 8px">💡 <b>Demo access:</b> username <code style="color:#60a5fa">demo</code> / password <code style="color:#60a5fa">demo</code></p>', unsafe_allow_html=True)
     st.button("Sign In →", on_click=do_login, type="primary", use_container_width=True)
 
     if st.session_state.get("login_error"):
@@ -331,10 +333,10 @@ if not st.session_state["authenticated"]:
             <span style="width:5px;height:5px;border-radius:50%;background:#a78bfa;display:inline-block"></span>
             <span style="color:#c4b5fd;font-size:0.58rem;font-weight:600;letter-spacing:0.04em">MOTOR CITY INNOVATORS · MI HACKATHON 2026</span>
         </div>
-        <div style="display:flex;justify-content:center;gap:6px;margin-bottom:6px">
-            <span style="background:#0f172a;border:1px solid #1e293b;color:#475569;padding:2px 8px;border-radius:6px;font-size:0.55rem">☁️ Google Cloud</span>
+        <div style="display:flex;justify-content:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+            <span style="background:#0f172a;border:1px solid #1e293b;color:#475569;padding:2px 8px;border-radius:6px;font-size:0.55rem">☁️ Cloud Run</span>
             <span style="background:#0f172a;border:1px solid #1e293b;color:#475569;padding:2px 8px;border-radius:6px;font-size:0.55rem">🧠 Gemini AI</span>
-            <span style="background:#0f172a;border:1px solid #1e293b;color:#475569;padding:2px 8px;border-radius:6px;font-size:0.55rem">📊 Real-Time</span>
+            <span style="background:#0f172a;border:1px solid #1e293b;color:#475569;padding:2px 8px;border-radius:6px;font-size:0.55rem">�️ 8 APIs</span>
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -386,6 +388,15 @@ div[data-testid="stExpander"]{background:#0f172a;border:1px solid #1e293b;border
 /* Buttons */
 .stDownloadButton>button{background:#1e293b!important;color:#e2e8f0!important;border:1px solid #334155!important;border-radius:10px!important;font-weight:600!important;transition:all 0.2s!important}
 .stDownloadButton>button:hover{background:#334155!important;border-color:#475569!important}
+
+/* Custom spinner */
+.stSpinner>div{display:flex;align-items:center;gap:12px}
+.stSpinner>div>span{color:#94a3b8!important;font-weight:600!important;font-size:0.9rem!important}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+.loading-card{background:linear-gradient(90deg,#0f172a 25%,#1e293b 50%,#0f172a 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:12px;height:200px;margin:8px 0}
+.stTabs [data-baseweb="tab-panel"]{animation:fadeIn 0.3s ease-out}
 </style>
 """, unsafe_allow_html=True)
 
@@ -416,7 +427,7 @@ def gen_demo():
     df["why"] = top.map({"veg_score": "High NDVI vegetation proximity", "storm_score": "Exposed to high wind corridor", "age_score": "Age exceeds safe service life", "flood_score": "Low-elevation flood-prone soil"})
     return df
 
-@st.cache_data(ttl=3600, show_spinner="Loading data...")
+@st.cache_data(ttl=3600, show_spinner="⚡ Loading pole intelligence data from 8 APIs...")
 def load_data():
     # --- Option A: Real API data (OSM + Open-Meteo + FEMA + USGS + NASA) ---
     try:
@@ -453,7 +464,27 @@ def prep(df):
     df["priority"] = df["priority"].astype(str)
     return df
 
+# --- Loading screen ---
+loading_placeholder = st.empty()
+with loading_placeholder.container():
+    st.markdown("""
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;text-align:center">
+        <div style="width:60px;height:60px;border:4px solid #1e293b;border-top:4px solid #3b82f6;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:24px"></div>
+        <h2 style="color:#f1f5f9;font-weight:700;margin:0 0 8px">⚡ Loading Pole Intelligence</h2>
+        <p style="color:#64748b;margin:0;font-size:0.95rem">Fetching data from 8 real-time APIs...</p>
+        <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;justify-content:center">
+            <span style="background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:6px 14px;color:#94a3b8;font-size:0.75rem">🌐 OSM Poles</span>
+            <span style="background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:6px 14px;color:#94a3b8;font-size:0.75rem">🌤️ Open-Meteo</span>
+            <span style="background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:6px 14px;color:#94a3b8;font-size:0.75rem">🌊 FEMA Flood</span>
+            <span style="background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:6px 14px;color:#94a3b8;font-size:0.75rem">⛰️ USGS Elevation</span>
+            <span style="background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:6px 14px;color:#94a3b8;font-size:0.75rem">🛰️ NASA POWER</span>
+            <span style="background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:6px 14px;color:#94a3b8;font-size:0.75rem">🌳 OSM Landuse</span>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
 df = prep(load_data())
+loading_placeholder.empty()
 
 # --- Sidebar ---
 with st.sidebar:
@@ -562,8 +593,8 @@ with tab_map:
     with mc:
         clat, clon = flt["latitude"].mean(), flt["longitude"].mean()
         m = folium.Map(location=[clat, clon], zoom_start=12, tiles=None)
-        folium.TileLayer(tiles="https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", attr="Google", name="Satellite Hybrid").add_to(m)
-        folium.TileLayer(tiles="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", attr="Google", name="Streets").add_to(m)
+        folium.TileLayer(tiles="https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", attr="Google", name="Satellite Hybrid", show=True).add_to(m)
+        folium.TileLayer(tiles="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", attr="Google", name="Streets", show=False).add_to(m)
         heat = flt[flt["risk"] >= 0.4][["latitude", "longitude", "risk"]].values.tolist()
         if heat:
             HeatMap(heat, radius=22, blur=18, max_zoom=15, name="Heatmap").add_to(m)
@@ -573,7 +604,8 @@ with tab_map:
             popup = f"<div style='font-family:Inter;min-width:180px'><b>{row['pole_id']}</b><br><span style='color:{clr};font-weight:700;font-size:18px'>{r:.0%}</span> risk<br><hr style='margin:6px 0'>Material: {row['material']}<br>Age: {row['age_years']} yrs<br>Action: {row.get('action','N/A')}</div>"
             folium.CircleMarker(location=[row["latitude"], row["longitude"]], radius=7, color=clr, fill=True, fill_color=clr, fill_opacity=0.85, weight=2, popup=folium.Popup(popup, max_width=280), tooltip=f"{row['pole_id']} | {r:.0%}").add_to(m)
         folium.LayerControl().add_to(m)
-        st_folium(m, use_container_width=True, height=560)
+        map_html = m._repr_html_()
+        components.html(map_html, height=560, scrolling=False)
 
 # ===== TAB 2: INSPECTOR =====
 with tab_inspect:
@@ -800,7 +832,7 @@ with tab_wo:
     with wo_c2:
         if wo_sel and gen_wo:
             wp = flt[flt["pole_id"] == wo_sel].iloc[0]
-            with st.spinner("Gemini generating work order..."):
+            with st.spinner("🤖 Gemini generating work order..."):
                 wo_prompt = f"""Generate a detailed utility pole maintenance work order as HTML. Use this data:
 - Pole ID: {wp['pole_id']}
 - Location: {wp['latitude']:.5f}, {wp['longitude']:.5f}
@@ -912,7 +944,8 @@ with tab_vision:
 
     vi_c1, vi_c2 = st.columns([1, 1.5])
     with vi_c1:
-        uploaded = st.file_uploader("Pole photo", type=["jpg", "jpeg", "png", "webp"], key="vision_upload", label_visibility="collapsed")
+        st.markdown('<p style="color:#c4b5fd;font-size:0.8rem;font-weight:600;margin:0 0 4px">📸 Upload a pole photo</p>', unsafe_allow_html=True)
+        uploaded = st.file_uploader("Upload pole photo", type=["jpg", "jpeg", "png", "webp"], key="vision_upload", label_visibility="hidden")
         if uploaded:
             st.image(uploaded, caption="Uploaded field photo", use_container_width=True)
             analyze_btn = st.button("🔍 Analyze with Gemini Vision", width="stretch", type="primary", key="analyze_vision")
@@ -932,7 +965,7 @@ with tab_vision:
 
     with vi_c2:
         if uploaded and analyze_btn:
-            with st.spinner("Gemini Vision analyzing pole condition..."):
+            with st.spinner("📸 Gemini Vision analyzing pole condition..."):
                 vision_response = None
                 try:
                     from google import genai
@@ -1049,7 +1082,7 @@ with tab_ai:
             st.session_state["ai_q"] = prompt
     user_q = st.text_input("Type your question:", value=st.session_state.get("ai_q", ""), placeholder="e.g., Which neighborhoods have the most aging wood poles?")
     if user_q:
-        with st.spinner("AI is analysing..."):
+        with st.spinner("🤖 AI is analysing your fleet data..."):
             ai_response = None
             ai_model_used = None
             models_to_try = [
@@ -1102,12 +1135,14 @@ with tab_ai:
 st.markdown("""
 <div style="text-align:center;padding:28px 0 16px;border-top:1px solid #1e293b;margin-top:40px">
     <div style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px">
-        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">☁️ Google Cloud</span>
-        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🧠 Vertex AI</span>
-        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">📊 BigQuery</span>
-        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🌍 Earth Engine</span>
-        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🚀 XGBoost</span>
-        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🔍 SHAP</span>
+        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">☁️ Google Cloud Run</span>
+        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🧠 Gemini AI</span>
+        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🗺 OpenStreetMap</span>
+        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🌤️ Open-Meteo</span>
+        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🌊 FEMA NFHL</span>
+        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">⛰️ USGS</span>
+        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">🛰️ NASA POWER</span>
+        <span style="background:#111827;border:1px solid #1e293b;color:#94a3b8;padding:4px 12px;border-radius:8px;font-size:0.68rem;font-weight:500">📄 FPDF2</span>
     </div>
     <p style="color:#334155;font-size:0.7rem;margin:0">Built by <span style="color:#64748b;font-weight:600">Motor City Innovators</span> · MI Hackathon 2026</p>
 </div>
